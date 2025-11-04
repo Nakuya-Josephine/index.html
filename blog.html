@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Announcements - Ensure Nursery & Primary School</title>
+
+  <style>
+    /* Color Variables */
+    :root {
+      --black: #000000;
+      --coffee-brown: #6f4e37;
+      --white: #ffffff;
+      --red: #e53935;
+    }
+
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    header {
+      background-color: var(--coffee-brown);
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background-color: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: var(--white);
+      font-weight: bold;
+      font-size: 24px;
+    }
+       nav ul{
+          display: flex;
+       list-style:none ;
+}
+   
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--red);
+    }
+
+    /* Hero Section */
+    .blog-hero {
+      background:  url('li.jpg') no-repeat center center/cover;
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .blog-hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .blog-hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Blog Section */
+    .blog-section {
+      flex: 1;
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: var(--coffee-brown);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background-color: var(--red);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    .blog-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .blog-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .blog-image {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .blog-content {
+      padding: 30px;
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .blog-meta i {
+      margin-right: 5px;
+      color: var(--red);
+    }
+
+    .blog-content h3 {
+      font-size: 24px;
+      color: var(--coffee-brown);
+      margin-bottom: 15px;
+    }
+
+    .blog-content p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .read-more {
+      display: inline-block;
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .read-more:hover {
+      color: var(--coffee-brown);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .sidebar-widget {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-widget h3 {
+      font-size: 20px;
+      color: var(--coffee-brown);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--red);
+    }
+
+    .map-container {
+      border-radius: 10px;
+      overflow: hidden;
+      height: 300px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .categories-list {
+      list-style: none;
+    }
+
+    .categories-list li {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .categories-list li a {
+      color: #555;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .categories-list li a:hover {
+      color: var(--red);
+    }
+
+    .categories-list li a span {
+      background-color: #f5f5f5;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .recent-posts {
+      list-style: none;
+    }
+
+    .recent-posts li {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+
+    .recent-post-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .recent-post-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .recent-post-content h4 {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .recent-post-content span {
+      font-size: 12px;
+      color: #777;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background-color: var(--black);
+      color: var(--white);
+      padding: 60px 0 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--red);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--red);
+    }
+
+    .footer-column p {
+      color: #ddd;
+      margin-bottom: 10px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #333;
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="badge.jpg"height="250px" width="200px">
+          <div class="logo-text">
+            <h1>ESURE NURSERY AND PRIMARY SCHOOL KALISIZO</h1>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html">home</a></li>
+            <li><a href="about.html">about</a></li>
+            <li><a href="service.html">services</a></li>
+            <li><a href="contact.html">contact</a></li>
+            <li><a href="blog.html" class="active">blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="blog-hero">
+    <div class="container">
+      <h1>Blog & Announcements</h1>
+      <p>Stay updated with the latest news and events at Ensure Nursery & Primary School</p>
+    </div>
+  </section>
+
+  <section class="blog-section">
+    <div class="container">
+      <div class="blog-grid">
+        <div class="blog-posts">
+
+          <div class="blog-card">
+            <div class="blog-image" style="background-image: url('talent.jpg');"></div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <i class="far fa-calendar"></i> Posted on January 15, 2025
+              </div>
+              <h3>2025 First Term Opening Date</h3>
+              <p>The first term of the 2025 academic year will commence on February 3rd, 2025. All students should report by 8:00 AM for registration and orientation.</p>
+              <a href="about.html" class="read-more">Read More →</a>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image" style="background-image: url('li.jpg');"></div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <i class="far fa-calendar"></i> Posted on November 20, 2025
+              </div>
+              <h3>Annual Sports Day Success</h3>
+              <p>Our annual sports day was a tremendous success with students participating in various track and field events showcasing teamwork and school spirit.</p>
+              <a href="about.html" class="read-more">Read More →</a>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image" style="background-image: url('time.jpg');"></div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <i class="far fa-calendar"></i> Posted on October 5, 2025
+              </div>
+              <h3>New Library Facility</h3>
+              <p>We are excited to announce our new library with over 5,000 books, digital learning resources, and a comfortable reading area to inspire reading and research.</p>
+              <a href="about.html" class="read-more">Read More →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sidebar">
+          <div class="sidebar-widget">
+            <h3>School Location</h3>
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63875.48519098998!2d31.73977810877548!3d-0.8083333631563065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1765a9b5d1c5d68b%3A0x1b9a8f6b6e2d6a6f!2sKalisizo!5e0!3m2!1sen!2sug!4v1650000000000!5m2!1sen!2sug" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Categories</h3>
+            <ul class="categories-list">
+              <li><a href="#">Announcements <span>5</span></a></li>
+              <li><a href="#">Academic News <span>12</span></a></li>
+              <li><a href="#">Events <span>8</span></a></li>
+              <li><a href="#">Sports <span>6</span></a></li>
+              <li><a href="#">Parent Resources <span>4</span></a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Recent Posts</h3>
+            <ul class="recent-posts">
+              <li>
+                <div class="recent-post-image">
+                  <img src="li.jpg" alt="First Term">
+                </div>
+                <div class="recent-post-content">
+                  <h4>2025 First Term Opening Date</h4>
+                  <span>Jan 15, 2025</span>
+                </div>
+              </li>
+              <li>
+                <div class="recent-post-image">
+                  <img src="talent.jpg" alt="Sports Day">
+                </div>
+                <div class="recent-post-content">
+                  <h4>Annual Sports Day Success</h4>
+                  <span>Nov 20, 2025</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <p>Kalisizo Town</p>
+          <p>Rakai District, Uganda</p>
+          <p>Phone: 0702019362</p>
+          <p>Email: info@ensurekalisizo.edu</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="#">Nursery</a></li>
+            <li><a href="#">Primary</a></li>
+            <li><a href="#">Special Education</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>Esure Nursery & Primary School, Copyright © 2025</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

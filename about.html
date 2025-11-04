@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Ensure Nursery & Primary School</title>
+    <style>
+        :root {
+            --black: #000000;
+            --coffee-brown: #6f4e37;
+            --white: #ffffff;
+            --red: #e53935;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        header {
+            background-color: var(--coffee-brown);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+ .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            color: var(--white);
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: flex-end;
+            padding-right: 50px;
+        }
+        nav ul li {
+            margin-left: 25px;
+        }
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--red);
+        }
+        .about-hero {
+            background:  url('li.jpg') no-repeat center center/cover;           
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .about-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .introduction {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--coffee-brown);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--red);
+        }
+        
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .intro-text p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 18px;
+        }
+        
+        .intro-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .mission-vision {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .mv-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .mv-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--coffee-brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--white);
+            font-size: 30px;
+        }
+        
+        .mv-card h3 {
+            font-size: 24px;
+            color: var(--coffee-brown);
+            margin-bottom: 20px;
+        }
+        
+        .mv-card p {
+            color: #555;
+        }
+        
+        .core-values {
+            padding: 80px 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-header {
+            background-color: var(--red);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .value-header h3 {
+            font-size: 22px;
+        }
+        
+        .value-content {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .value-content p {
+            color: #555;
+        }
+        
+        .history {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .history-text h2 {
+            font-size: 36px;
+            color: var(--coffee-brown);
+            margin-bottom: 20px;
+        }
+        
+        .history-text p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 18px;
+        }
+        
+        .history-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .history-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--red);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--red);
+        }
+        
+        .footer-column p {
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+            
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 9px;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .about-hero h1 {
+                font-size: 36px;
+            }
+            
+            .intro-content, .history-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-image, .history-image {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"
+                <div class="logo logo-icon">
+                    <img src="badge.jpg" height="250px" width="200px">
+                </div>
+                        <h1>ENSURE NURSERY AND PRIMARY SCHOOL KALISIZO</h1>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">home</a></li>
+                        <li><a href="about.html" class="active">about</a></li>
+                        <li><a href="service.html">services</a></li>
+                        <li><a href="contact.html">contact</a></li>
+                        <li><a href="blog.html">blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <section class="about-hero">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>45 years of educational excellence in Kalisizo</p>
+        </div>
+    </section>
+    <section class="introduction">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our School</h2>
+            </div>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>Our school is committed to nurturing well-rounded individuals who are prepared to face the challenges of the future with confidence and integrity.</p>
+                    <p>For over four decades, Ensure Nursery and Primary School has been a cornerstone of education in Kalisizo, providing quality learning experiences that shape young minds and build character.</p>
+                    <p>We believe in creating an environment where every child can discover their unique talents and develop the skills needed to succeed in an ever-changing world.</p>
+                </div>
+                <div class="intro-image">
+                    <img src="time.jpg" alt="Students in classroom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon"
+                    <i class="fas fa-users-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To develop children into good citizens who contribute positively to their communities and the world at large through quality education and character formation.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To help children who were traveling miles to access education by providing a local, quality learning environment that nurtures their potential and prepares them for future success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="core-values">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-header">
+                        <h3>Excellence</h3>
+                    </div>
+                    <div class="value-content">
+                        <p>We strive for the highest standards in education, encouraging both students and staff to reach their full potential in all aspects of school life.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-header">
+                        <h3>Integrity</h3>
+                    </div>
+                    <div class="value-content">
+                        <p>We uphold honesty, moral principles, and ethical behavior in all our interactions, fostering a culture of trust and accountability.</p>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-header">
+                        <h3>Respect</h3>
+                    </div>
+                    <div class="value-content">
+                        <p>We value every individual, celebrating diversity and promoting an inclusive environment where everyone feels valued and heard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="history">
+        <div class="container">
+            <div class="history-content">
+                <div class="history-text">
+                    <h2>45 Years of Educational Excellence</h2>
+                    <p>Since our establishment, Ensure Nursery and Primary School has been dedicated to providing quality education to the children of Kalisizo and surrounding communities.</p>
+                    <p>Our journey began with a simple vision: to create a nurturing learning environment where children could thrive academically, socially, and emotionally.</p>
+                    <p>Over the years, we have grown and evolved, but our commitment to excellence and our focus on the holistic development of each child remains unchanged.</p>
+                </div>
+                <div class="history-image">
+                    <img src="sch1.jpg" alt="School history">
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p>Kalisizo Town</p>
+                    <p>Rakai District, Uganda</p>
+                    <p>Phone: 0740734454</p>
+                    <p>Email: info@ensurekalisizo.edu</p>
+                </div>
+        
+                <div class="footer-column">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Nursery</a></li>
+                        <li><a href="#">Primary</a></li>
+                        <li><a href="#">Special Education</a></li>
+                    </ul>
+                </div>
+            <div class="copyright">
+                <p>Esure Nursery & Primary School, Copyright © 2025</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
